@@ -35,3 +35,11 @@
 - Removed the temporary print() lines from build_ybus; tests still pass.
 - Learned: assert is a keyword (no =); import a variable with from folder.file import name; one test function per case so one failure doesn't hide another.
 - Mistakes to remember: importing lines from both case files with the same name made the second overwrite the first, so the 3-bus test silently ran on 2-bus data. The test caught it (shapes (2,2) vs (3,3)); fixed with "import lines as lines3". Also used np.zeros(3) for the 2-bus row sums; the length has to match the grid.
+
+## Dec 19-22 - Week 2 Day 1 done (power at a bus)
+- Background: read up on phasors, real/reactive power and S = V x conj(I). Learned what reactance is (stores and gives back energy instead of burning it) and why an inductor's is positive (+jX). Added inductor, capacitor and transformer to the glossary; reactance lesson in the Concepts tab.
+- By hand, 2-bus grid with V1 = 1.0 at 0 deg, V2 = 0.95 at -3 deg: converted V2 to a + jb with magnitudecos(angle) and magnitudesin(angle) -> 0.949 - j0.050. I1 = 0.301 - j0.106, I2 = -I1 (one line, so current out of bus 1 = current into bus 2). S1 = conj(I1) = 0.301 + j0.106 (since V1 = 1); S2 = -0.291 - j0.085.
+- In code (scratch/power_check.py): V built with np.radians, np.cos, np.sin; I = Ybus @ V; S = V * np.conj(I). All values match my hand work.
+- Learned: one current and one S per BUS, not per Ybus cell (the row sums fold 4 cells into 2 currents). @ = matrix multiplication (row times column); * = element by element (each bus with its own current). NumPy trig uses radians. Negative P = the bus is using power.
+- Why S1 is bigger than what bus 2 receives: the 0.010 gap is line loss, power turned into heat by the line's resistance. Loss = |I|^2 x R = (0.301^2 + 0.106^2) x 0.1 = about 0.010.
+- Mistakes to remember: used +y instead of -y for the off-diagonal Y12; forgot the conjugate at first; wrote cj instead of c*1j; renamed variables but left the old names in the cos/sin lines.
